@@ -28,7 +28,7 @@ from __future__ import annotations
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class TripUnit(str, Enum):
@@ -196,7 +196,6 @@ class AgentState(BaseModel):
     # Output
     report_file_path: Optional[str] = None
 
-    class Config:
-        # Allows the graph to freely pass partial dict updates that get
-        # validated back into this model at each node boundary.
-        validate_assignment = True
+    # Allows the graph to freely pass partial dict updates that get
+    # validated back into this model at each node boundary.
+    model_config = ConfigDict(validate_assignment=True)
