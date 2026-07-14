@@ -1,0 +1,39 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secrets
+.env
+.env.local
+
+# User data - never commit real project files or the licensed manual
+uploads/*
+!uploads/.gitkeep
+outputs/*
+!outputs/.gitkeep
+documents/*.pdf
+!documents/.gitkeep
+
+# Vector store data
+rag/vectorstore/
+rag/.chroma/
+*.sqlite3
+
+# IDE
+.vscode/settings.json
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
